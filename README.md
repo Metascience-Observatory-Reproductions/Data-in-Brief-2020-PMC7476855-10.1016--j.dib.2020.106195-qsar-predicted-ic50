@@ -51,9 +51,11 @@ All 32 model-output cells of Table 4 are reproduced by these lines, run in a fre
 
 ```matlab
 rng('default')                      % MATLAB's startup state: Mersenne Twister, seed 5489
-pic50   = [5.0132 5.0132 4.6020 ... 4.8239]';   % Table 4 'PIC50' (observed), A1..A16
+pic50   = [5.0132 5.0132 4.6020 4.5228 4.2218 4.2596 4.3979 4.1870 ...
+           4.3979 4.2218 4.0457 4.0457 4.1870 4.0705 4.6989 4.8239]';   % Table 4 'PIC50' (observed), A1..A16
 residue = 0.03 * rand(16, 1);       % Table 4 'Residue'
 bpnn    = pic50 - residue;          % Table 4 'BPNN' (predicted)
+disp([pic50 bpnn residue])          % the three generated columns of Table 4
 ```
 
 - **Residue.** Uniform draws on [0, 0.03), stream positions 0–15, in table order A1 to A16. All 16
